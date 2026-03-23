@@ -1,0 +1,83 @@
+.discovery-main {
+  padding: 48px 0 72px;
+}
+
+.discovery-hero {
+  margin-bottom: 28px;
+}
+
+.discovery-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.discovery-hero p:last-child {
+  margin: 0;
+  color: #bfd3e3;
+  line-height: 1.8;
+}
+
+.discovery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 320px;
+  gap: 22px;
+}
+
+.queue-card,
+.queue-progress,
+.discovery-sidebar .search-panel {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(20, 30, 43, 0.92);
+}
+
+.queue-card img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.queue-card h2 {
+  margin: 0 0 10px;
+  font-size: 34px;
+}
+
+.queue-card p {
+  color: #bcd1e0;
+  line-height: 1.8;
+}
+
+.queue-tags,
+.queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.queue-tag {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.queue-actions {
+  margin-top: 18px;
+}
+
+.queue-progress {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.queue-progress strong {
+  font-size: 18px;
+}
+
+@media (max-width: 960px) {
+  .discovery-layout {
+    grid-template-columns: 1fr;
+  }
+}

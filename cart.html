@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<body>
+  <div id="global-header"></div>
+
+  <main class="cart-container">
+    <h1 data-i18n="cart_title">Your Cart</h1>
+    <div id="cart-list"></div>
+    <div class="cart-total"><span data-i18n="total">Total</span>: $<span id="cart-total">0</span></div>
+  </main>
+
+  <div id="global-footer"></div>
+
+  <script type="module" src="/src/pages/cart.js"></script>
+</body>
+</html>

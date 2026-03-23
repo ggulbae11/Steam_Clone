@@ -1,0 +1,224 @@
+.steam-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(23, 26, 33, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.header-container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 78px;
+}
+
+.logo {
+  color: #f5fbff;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+
+.main-menu {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.main-menu a {
+  color: #b8c6d3;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.main-menu a:hover,
+.main-menu a.is-active {
+  color: #66c0f4;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.install-btn,
+.install-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #94c83d 0%, #5c7e10 100%);
+  color: #f4ffe1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.header-search {
+  min-width: 290px;
+}
+
+.header-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(9, 19, 29, 0.52);
+  color: #ffffff;
+}
+
+.header-search input::placeholder {
+  color: #8faabd;
+}
+
+.header-utility,
+.guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utility-pill,
+.icon-button {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce8f2;
+  cursor: pointer;
+}
+
+.header-link {
+  color: #c7d5e0;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.header-link:hover {
+  color: #ffffff;
+}
+
+.notification-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #66c0f4;
+  color: #0f1923;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-menu {
+  position: relative;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4fbff;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #66c0f4 0%, #356d9f 100%);
+  color: #08131d;
+  font-weight: 800;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: none;
+  min-width: 180px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(13, 22, 31, 0.98);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+}
+
+.profile-menu:hover .profile-dropdown,
+.profile-menu:focus-within .profile-dropdown {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dce8f2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 1120px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 0;
+  }
+
+  .header-actions {
+    justify-content: center;
+  }
+
+  .header-search {
+    min-width: min(480px, 100%);
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-menu,
+  .header-actions,
+  .header-utility,
+  .guest-actions {
+    justify-content: center;
+  }
+
+  .main-menu {
+    flex-wrap: wrap;
+  }
+}

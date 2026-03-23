@@ -1,0 +1,238 @@
+.home-main {
+  padding: 0 0 72px;
+}
+
+.home-hero {
+  padding: 48px 0 30px;
+}
+
+.hero-copy {
+  padding: 30px 0 10px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #8ec5ef;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  max-width: 840px;
+  margin: 0;
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 0.96;
+}
+
+.hero-copy p {
+  max-width: 700px;
+  margin: 18px 0 0;
+  color: #bfd3e3;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.featured-layout,
+.store-layout {
+  display: grid;
+  gap: 22px;
+}
+
+.featured-layout {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.8fr);
+}
+
+.store-layout {
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.75fr);
+  align-items: start;
+}
+
+.browse-header {
+  align-items: center;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.advanced-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.filter-bar button,
+.filter-bar select,
+.advanced-filters select,
+.subtle-action {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(20, 30, 43, 0.85);
+  color: #f0f8ff;
+}
+
+.filter-bar button {
+  cursor: pointer;
+}
+
+.advanced-filters select,
+.subtle-action {
+  cursor: pointer;
+}
+
+.filter-bar button.is-active {
+  border-color: rgba(102, 192, 244, 0.5);
+  background: rgba(47, 88, 121, 0.86);
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.promo-card {
+  min-height: 180px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
+.promo-card h3 {
+  margin: 14px 0 0;
+  max-width: 28ch;
+  line-height: 1.45;
+}
+
+.promo-blue {
+  background: linear-gradient(135deg, rgba(28, 63, 95, 0.95), rgba(18, 34, 50, 0.94));
+}
+
+.promo-green {
+  background: linear-gradient(135deg, rgba(48, 78, 28, 0.95), rgba(20, 35, 23, 0.94));
+}
+
+.promo-gold {
+  background: linear-gradient(135deg, rgba(104, 74, 24, 0.96), rgba(34, 25, 16, 0.94));
+}
+
+.store-main-column,
+.store-sidebar {
+  display: grid;
+  gap: 20px;
+}
+
+.community-layout {
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+}
+
+.store-row,
+.sidebar-panel {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(20, 30, 43, 0.9);
+}
+
+#all-games-section {
+  scroll-margin-top: 148px;
+}
+
+.toggle-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(20, 30, 43, 0.85);
+  color: #f0f8ff;
+}
+
+.toggle-filter input {
+  margin: 0;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.genre-pill {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5f1fa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.genre-pill.is-active {
+  border-color: rgba(102, 192, 244, 0.5);
+  background: rgba(47, 88, 121, 0.86);
+}
+
+.activity-list,
+.news-feed {
+  display: grid;
+  gap: 12px;
+}
+
+.activity-card,
+.news-feed-card {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.activity-card strong,
+.news-feed-card strong {
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.activity-card p,
+.news-feed-card p {
+  margin: 0 0 6px;
+  color: #b7cbda;
+  line-height: 1.6;
+}
+
+.activity-card span,
+.news-feed-card a {
+  color: #8ea7bc;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .featured-layout,
+  .store-layout,
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-copy h1 {
+    line-height: 1.02;
+  }
+
+  .filter-bar {
+    justify-content: flex-start;
+  }
+}

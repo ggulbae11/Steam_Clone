@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Results</title>
+  <script type="module" crossorigin src="/assets/search-BzlDrQdD.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/discovery-DSmZTRpY.js">
+  <link rel="modulepreload" crossorigin href="/assets/games-B9F_fvcS.js">
+  <link rel="modulepreload" crossorigin href="/assets/renderGames-Dzpf0G8d.js">
+  <link rel="stylesheet" crossorigin href="/assets/discovery-C3rKsn0s.css">
+  <link rel="stylesheet" crossorigin href="/assets/games-25xU7odM.css">
+  <link rel="stylesheet" crossorigin href="/assets/search-BcL7SThh.css">
+</head>
+<body>
+  <div id="global-header"></div>
+  <main class="search-main">
+    <div class="home-shell">
+      <section class="search-hero">
+        <p class="section-kicker" data-i18n="search">Search</p>
+        <h1 id="search-title" data-i18n="search_results">Search Results</h1>
+        <p id="search-subtitle" data-i18n="search_subtitle">Find games by title, tag, developer, or publisher.</p>
+      </section>
+
+      <section class="search-layout">
+        <aside class="search-sidebar">
+          <div class="search-panel">
+            <p class="section-kicker" data-i18n="refine_results">Refine Results</p>
+            <div class="search-filters">
+              <select id="search-sort">
+                <option value="relevance" data-i18n="sort_relevance">Sort by relevance</option>
+                <option value="popular" data-i18n="popularity">Popularity</option>
+                <option value="release-date" data-i18n="newest_release">Newest release</option>
+                <option value="price-low" data-i18n="price_low">Price low to high</option>
+                <option value="price-high" data-i18n="price_high">Price high to low</option>
+                <option value="discount-high" data-i18n="biggest_discount">Biggest discount</option>
+                <option value="wishlist-discount" data-i18n="wishlisted_deals_first">Wishlisted deals first</option>
+              </select>
+
+              <select id="search-genre">
+                <option value="all" data-i18n="all_genres">All genres</option>
+              </select>
+
+              <select id="search-platform">
+                <option value="all" data-i18n="all_platforms">All platforms</option>
+                <option value="Windows">Windows</option>
+                <option value="macOS">macOS</option>
+                <option value="Linux">Linux</option>
+              </select>
+
+              <label class="toggle-filter">
+                <input id="search-discount-only" type="checkbox" />
+                <span data-i18n="discounts_only">Discounts only</span>
+              </label>
+
+              <label class="toggle-filter">
+                <input id="search-wishlist-only" type="checkbox" />
+                <span data-i18n="wishlist_only">Wishlist only</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <section class="search-results-area">
+          <div class="search-panel">
+            <div class="row-heading">
+              <h3 data-i18n="results">Results</h3>
+              <span id="search-results-caption">0 items</span>
+            </div>
+            <div id="search-results-grid" class="game-grid"></div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <div id="global-footer"></div>
+</body>
+</html>

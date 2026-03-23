@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Clone</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/components/GameCard/gamecard.css" />
+  <link rel="stylesheet" href="/src/components/FeaturedSlider/slider.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/home.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+
+    <main class="home-main">
+      <section class="home-hero">
+        <div class="home-shell">
+          <div class="hero-copy">
+            <span class="eyebrow" data-i18n="now_featured">Now Featured</span>
+            <h1 data-i18n="home_title">Your next favorite game is waiting on the front page.</h1>
+            <p data-i18n="home_subtitle">Explore featured adventures, special offers, fresh releases, and player favorites across the storefront.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="home-shell">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker" data-i18n="featured_recommended">Featured &amp; Recommended</p>
+              <h2 data-i18n="spotlight_heading">Spotlight picks from the store front page</h2>
+            </div>
+          </div>
+
+          <div class="featured-layout">
+            <div class="featured-player">
+              <div class="slider">
+                <button id="prev-btn" aria-label="Previous featured game">&#10094;</button>
+                <div id="slider-track"></div>
+                <button id="next-btn" aria-label="Next featured game">&#10095;</button>
+              </div>
+            </div>
+            <aside id="hero-spotlight" class="hero-spotlight"></aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="home-shell">
+          <div class="promo-grid" id="promo-grid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="home-shell">
+          <div class="store-layout community-layout">
+            <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="top_charts">Top Charts</h3>
+                  <span data-i18n="top_charts_caption">See what players are buying, playing, and talking about</span>
+                </div>
+              <div id="charts-grid" class="mini-grid"></div>
+            </section>
+
+            <aside class="store-sidebar">
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="friend_activity">Friend Activity</p>
+                <div id="friend-activity-list" class="activity-list"></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="home-shell">
+          <div class="store-layout community-layout">
+            <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="recommended_for_you">Recommended For You</h3>
+                  <span data-i18n="recommended_for_you_caption">Based on your recent views, wishlist, and favorite tags</span>
+                </div>
+              <div id="personalized-grid" class="game-grid"></div>
+            </section>
+
+            <aside class="store-sidebar">
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="store_news">Store News</p>
+                <div id="news-feed" class="news-feed"></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="home-shell">
+          <div class="section-header browse-header">
+            <div>
+              <p class="section-kicker" data-i18n="browse_store">Browse the Store</p>
+              <h2 data-i18n="browse_store_heading">Top sellers, special offers, and the full catalog</h2>
+            </div>
+
+            <div class="filter-bar">
+              <button class="is-active" data-category="All" data-i18n="all_filter">All</button>
+              <button data-category="Action" data-i18n="action">Action</button>
+              <button data-category="RPG" data-i18n="rpg">RPG</button>
+              <button data-category="Shooter" data-i18n="shooter">Shooter</button>
+              <button data-category="Simulation" data-i18n="simulation">Simulation</button>
+
+              <select id="sort-select">
+                <option value="default" data-i18n="sort_by_relevance">Sort by relevance</option>
+                <option value="price-low" data-i18n="price_low">Price low to high</option>
+                <option value="price-high" data-i18n="price_high">Price high to low</option>
+                <option value="discount-high" data-i18n="biggest_discount">Biggest discount</option>
+                <option value="wishlist-discount" data-i18n="wishlisted_deals_first">Wishlisted deals first</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="store-layout">
+            <div class="store-main-column">
+              <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="popular_tags">Popular Tags</h3>
+                  <span data-i18n="popular_tags_caption">Explore games by the styles players browse most often</span>
+                </div>
+                <div id="tag-explorer" class="tag-explorer"></div>
+              </section>
+
+              <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="recently_viewed">Recently Viewed</h3>
+                  <span data-i18n="recently_viewed_caption">Pick up where you left off across the store</span>
+                </div>
+                <div id="recently-viewed-grid" class="mini-grid"></div>
+              </section>
+
+              <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="top_sellers">Top Sellers</h3>
+                  <span data-i18n="top_sellers_caption">Popular with players across the store</span>
+                </div>
+                <div id="top-sellers-grid" class="mini-grid"></div>
+              </section>
+
+              <section class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="special_offers">Special Offers</h3>
+                  <span data-i18n="special_offers_caption">Featured savings on standout games</span>
+                </div>
+                <div id="specials-grid" class="specials-grid"></div>
+              </section>
+
+              <section id="all-games-section" class="store-row">
+                <div class="row-heading">
+                  <h3 data-i18n="all_games">All Games</h3>
+                  <span id="all-games-caption" data-i18n="all_games_caption_default">Browse the full lineup and jump into any store page</span>
+                </div>
+                <div class="advanced-filters">
+                  <select id="price-filter">
+                    <option value="all" data-i18n="any_price">Any price</option>
+                    <option value="free" data-i18n="free_only">Free only</option>
+                    <option value="paid" data-i18n="paid_only">Paid only</option>
+                    <option value="under-20" data-i18n="under_20">Under $20</option>
+                    <option value="under-40" data-i18n="under_40">Under $40</option>
+                  </select>
+
+                  <select id="platform-filter">
+                    <option value="all" data-i18n="all_platforms">All platforms</option>
+                    <option value="Windows">Windows</option>
+                    <option value="macOS">macOS</option>
+                    <option value="Linux">Linux</option>
+                  </select>
+
+                  <select id="tag-filter">
+                    <option value="all" data-i18n="all_tags">All tags</option>
+                  </select>
+
+                  <label class="toggle-filter">
+                    <input id="discount-only-filter" type="checkbox" />
+                    <span data-i18n="discounts_only">Discounts only</span>
+                  </label>
+
+                  <label class="toggle-filter">
+                    <input id="wishlist-only-filter" type="checkbox" />
+                    <span data-i18n="wishlist_only">Wishlist only</span>
+                  </label>
+
+                  <button id="clear-hidden-button" class="subtle-action" type="button" data-i18n="restore_hidden_games">Restore hidden games</button>
+                </div>
+                <section id="game-grid" class="game-grid"></section>
+              </section>
+            </div>
+
+            <aside class="store-sidebar">
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="browse_by_genre">Browse by genre</p>
+                <div id="genre-list" class="genre-list"></div>
+              </section>
+
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="recent_searches">Recent searches</p>
+                <div id="recent-search-list" class="history-list"></div>
+              </section>
+
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="trending_now">Trending now</p>
+                <div id="trending-list" class="compact-list"></div>
+              </section>
+
+              <section class="sidebar-panel">
+                <p class="section-kicker" data-i18n="new_notable">New and notable</p>
+                <div id="recent-list" class="compact-list"></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="global-footer"></div>
+  </div>
+
+  <div id="preview" class="preview-panel">
+    <img id="preview-img" alt="Selected game preview" />
+    <div class="preview-meta">
+      <div class="preview-title" id="preview-title"></div>
+      <div class="preview-tags" id="preview-tags"></div>
+      <div class="preview-desc" id="preview-desc"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>

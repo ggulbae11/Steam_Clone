@@ -1,0 +1,363 @@
+.detail-main {
+  padding: 48px 0 72px;
+}
+
+.detail-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.detail-page {
+  display: grid;
+  gap: 28px;
+}
+
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.detail-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 24, 35, 0.95) 0%, rgba(15, 24, 35, 0.78) 38%, rgba(15, 24, 35, 0.2) 100%),
+    linear-gradient(180deg, rgba(12, 20, 30, 0.1) 0%, rgba(12, 20, 30, 0.84) 100%);
+}
+
+.detail-hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.75fr);
+  gap: 28px;
+  padding: 38px;
+  min-height: 420px;
+  align-items: end;
+}
+
+.detail-copy h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1;
+}
+
+.detail-copy p {
+  max-width: 680px;
+  color: #c7d5e0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.community-line {
+  margin-top: 18px;
+  color: #9dc0d9;
+  font-size: 14px;
+}
+
+.detail-badges,
+.detail-tags,
+.detail-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detail-badge,
+.detail-tag,
+.detail-platform {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dce8f2;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.purchase-panel {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(20, 30, 43, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.purchase-panel h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.purchase-panel p {
+  margin: 0 0 18px;
+  color: #8ea7bc;
+  line-height: 1.6;
+}
+
+.purchase-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.purchase-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.detail-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+  gap: 28px;
+}
+
+.detail-panel,
+.detail-sidebar-panel {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(20, 30, 43, 0.9);
+}
+
+.detail-panel h3,
+.detail-sidebar-panel h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.detail-description {
+  color: #c7d5e0;
+  line-height: 1.8;
+}
+
+.review-summary-grid,
+.edition-grid,
+.requirements-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.review-summary-grid,
+.requirements-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-summary-card,
+.edition-card,
+.requirements-card,
+.news-card {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.review-summary-card strong,
+.edition-card strong,
+.news-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.review-summary-card p,
+.edition-card p,
+.news-card p {
+  margin: 0;
+  color: #b7cbda;
+  line-height: 1.6;
+}
+
+.edition-card span,
+.news-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #9fd7ff;
+}
+
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feature-badge {
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8f4fb;
+  font-size: 13px;
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail-gallery-card {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111923;
+}
+
+.detail-gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.detail-gallery-card span {
+  display: block;
+  padding: 10px 12px;
+  color: #9fb4c7;
+  font-size: 13px;
+}
+
+.detail-meta {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-meta-row {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.detail-meta-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detail-meta-label {
+  color: #8ea7bc;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detail-meta-value {
+  color: #e6f0f8;
+  line-height: 1.6;
+}
+
+.language-table-wrap {
+  overflow-x: auto;
+}
+
+.language-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #dce8f2;
+  font-size: 14px;
+}
+
+.language-table th,
+.language-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.news-list {
+  display: grid;
+  gap: 12px;
+}
+
+.requirements-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #b7cbda;
+  line-height: 1.7;
+}
+
+.related-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.related-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+}
+
+.related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.related-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+
+.related-card-content {
+  display: grid;
+  gap: 6px;
+}
+
+.related-card-title {
+  color: #f5fbff;
+  font-weight: 600;
+}
+
+.related-card-meta {
+  margin-top: 4px;
+  color: #8ea7bc;
+  font-size: 13px;
+}
+
+.related-card-price {
+  margin-top: auto;
+}
+
+.not-found {
+  padding: 80px 32px;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(20, 30, 43, 0.92);
+}
+
+@media (max-width: 960px) {
+  .detail-hero-content,
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .related-card {
+    grid-template-columns: 1fr;
+  }
+
+  .review-summary-grid,
+  .requirements-grid {
+    grid-template-columns: 1fr;
+  }
+}
