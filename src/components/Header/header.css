@@ -1,43 +1,55 @@
+/* ─── 메인 헤더 ─────────────────────────────── */
 .steam-header {
   position: sticky;
   top: 0;
   z-index: 40;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(23, 26, 33, 0.94);
-  backdrop-filter: blur(12px);
+  background: rgba(23, 26, 33, 0.97);
+  backdrop-filter: blur(14px);
 }
 
 .header-container {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1280px, calc(100% - 32px));
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+}
+
+/* ─── 좌: 로고 + 메뉴 ───────────────────────── */
+.header-left {
+  display: flex;
+  align-items: center;
   gap: 24px;
-  min-height: 78px;
+  flex-shrink: 0;
 }
 
 .logo {
   color: #f5fbff;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .main-menu {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 18px;
 }
 
 .main-menu a {
   color: #b8c6d3;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s;
 }
 
 .main-menu a:hover,
@@ -45,90 +57,105 @@
   color: #66c0f4;
 }
 
-.header-actions {
+/* ─── 우: 유틸리티 + 유저 ───────────────────── */
+.header-right {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
+/* Steam 설치 버튼 */
 .install-btn,
 .install-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  padding: 7px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: linear-gradient(180deg, #94c83d 0%, #5c7e10 100%);
   color: #f4ffe1;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.header-search {
-  min-width: 290px;
+/* 언어 셀렉트 */
+.utility-select {
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #c7d5e0;
+  font-size: 12px;
+  cursor: pointer;
 }
 
-.header-search input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  background: rgba(9, 19, 29, 0.52);
+/* 위시리스트 / 장바구니 아이콘 링크 */
+.header-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #c7d5e0;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.header-icon-link:hover {
   color: #ffffff;
 }
 
-.header-search input::placeholder {
-  color: #8faabd;
+.header-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #66c0f4;
 }
 
-.header-utility,
-.guest-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.utility-pill,
-.icon-button {
-  padding: 9px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #dce8f2;
-  cursor: pointer;
-}
-
+/* 일반 헤더 링크 (로그인/회원가입) */
 .header-link {
   color: #c7d5e0;
   font-size: 13px;
   text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
 }
 
 .header-link:hover {
   color: #ffffff;
 }
 
-.notification-count {
-  display: inline-flex;
+/* 비로그인 상태 액션 그룹 */
+.guest-actions {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  margin-left: 6px;
-  border-radius: 999px;
-  background: #66c0f4;
-  color: #0f1923;
-  font-size: 12px;
-  font-weight: 800;
+  gap: 8px;
 }
 
+/* utility-pill (테스트 로그인 버튼 등) */
+.utility-pill {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce8f2;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.utility-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─── 프로필 메뉴 ───────────────────────────── */
 .profile-menu {
   position: relative;
 }
@@ -136,89 +163,150 @@
 .profile-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: #f4fbff;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.profile-trigger:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .profile-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: linear-gradient(180deg, #66c0f4 0%, #356d9f 100%);
   color: #08131d;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notification-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e06c75;
+  color: #fff;
+  font-size: 10px;
   font-weight: 800;
 }
 
 .profile-dropdown {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   right: 0;
   display: none;
-  min-width: 180px;
-  padding: 10px;
+  min-width: 190px;
+  padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  background: rgba(13, 22, 31, 0.98);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+  background: rgba(13, 22, 31, 0.99);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  z-index: 100;
 }
 
 .profile-menu:hover .profile-dropdown,
 .profile-menu:focus-within .profile-dropdown {
   display: grid;
-  gap: 8px;
+  gap: 2px;
 }
 
 .profile-dropdown a,
 .profile-dropdown button {
-  padding: 8px 10px;
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   color: #dce8f2;
+  font-size: 13px;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.12s;
 }
 
 .profile-dropdown a:hover,
 .profile-dropdown button:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
 }
 
-@media (max-width: 1120px) {
+.dropdown-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 4px 0;
+}
+
+/* ─── 반응형 ────────────────────────────────── */
+@media (max-width: 960px) {
   .header-container {
     flex-wrap: wrap;
-    justify-content: center;
-    padding: 14px 0;
+    min-height: auto;
+    padding: 10px 0;
+    justify-content: space-between;
   }
 
-  .header-actions {
-    justify-content: center;
-  }
-
-  .header-search {
-    min-width: min(480px, 100%);
-    width: 100%;
-  }
-}
-
-@media (max-width: 720px) {
-  .main-menu,
-  .header-actions,
-  .header-utility,
-  .guest-actions {
-    justify-content: center;
+  .header-left {
+    gap: 16px;
   }
 
   .main-menu {
-    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .main-menu a {
+    font-size: 11px;
+  }
+
+  .install-btn,
+  .install-link {
+    display: none; /* 좁은 화면에서 숨김 */
+  }
+}
+
+@media (max-width: 640px) {
+  .header-container {
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 10px;
+  }
+
+  .main-menu {
+    gap: 8px;
+  }
+
+  .main-menu a {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .profile-name {
+    display: none; /* 좁은 화면에서 이름 숨김 */
   }
 }

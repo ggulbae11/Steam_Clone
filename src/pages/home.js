@@ -397,16 +397,22 @@ function renderHome() {
       title: t("discovery_queue"),
       description: t("discovery_subtitle"),
       accent: "blue",
+      href: "/discovery.html",
+      cta: t("promo_start"),
     },
     {
       title: t("special_offers"),
       description: t("special_offers_caption"),
       accent: "green",
+      href: "/search.html?discount=true",
+      cta: t("promo_view_deals"),
     },
     {
       title: t("trending_now"),
       description: t("top_charts_caption"),
       accent: "gold",
+      href: "/search.html?sort=trending",
+      cta: t("promo_see_charts"),
     },
   ]);
 

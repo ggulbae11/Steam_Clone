@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 커뮤니티</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1 id="community-title">커뮤니티 허브</h1>
+          <p id="community-subtitle">다른 플레이어와 소통하고, 리뷰를 공유하고, 무엇을 플레이하는지 알아보세요.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card">
+              <h3 id="heading-activity">최근 활동</h3>
+              <div id="community-feed"></div>
+            </div>
+          </div>
+          <aside>
+            <div class="page-sidebar-card">
+              <h3 id="heading-popular">인기 게임</h3>
+              <div id="popular-list"></div>
+            </div>
+            <div class="page-sidebar-card">
+              <h3 id="heading-tags">인기 태그</h3>
+              <div id="tag-cloud" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/community.js"></script>
+</body>
+</html>

@@ -23,6 +23,20 @@ import {
 import { addToCart, initCart } from "../utils/cart.js";
 import { getDiscountPrice } from "../utils/price.js";
 import { isWishlisted, toggleWishlist } from "../utils/wishlist.js";
+import { getReviews, addReview, hasReviewed, deleteReview, syncReviews } from "../utils/reviews.js";
+import { getSession } from "../utils/session.js";
+
+function getFollowedIds() {
+  try { return JSON.parse(localStorage.getItem("steam_clone_followed")) ?? []; }
+  catch { return []; }
+}
+function toggleFollow(id) {
+  const ids = getFollowedIds();
+  const idx = ids.indexOf(id);
+  if (idx === -1) ids.push(id); else ids.splice(idx, 1);
+  localStorage.setItem("steam_clone_followed", JSON.stringify(ids));
+  return idx === -1;
+}
 
 initShell({
   activeNav: "store",
@@ -153,7 +167,7 @@ function renderGame(currentGame) {
                 <button id="wishlist-btn" class="wishlist-btn ${wishlisted ? "is-active" : ""}" type="button">
                   ${wishlisted ? t("wishlisted") : t("add_to_wishlist")}
                 </button>
-                <button class="subtle-action" type="button">${t("follow")}</button>
+                <button id="follow-btn" class="subtle-action ${getFollowedIds().includes(currentGame.id) ? 'is-followed' : ''}" type="button">${getFollowedIds().includes(currentGame.id) ? t("following") : t("follow")}</button>
               </div>
             </aside>
           </div>
@@ -252,6 +266,12 @@ function renderGame(currentGame) {
                 </div>
               </div>
             </section>
+
+            <section class="detail-panel review-section" id="review-section">
+              <h3>${t("user_reviews_section")}</h3>
+              <div id="review-form-area"></div>
+              <div id="review-list"></div>
+            </section>
           </div>
 
           <aside class="detail-sidebar">
@@ -305,7 +325,7 @@ function renderGame(currentGame) {
                       <article class="news-card">
                         <strong>${item.title}</strong>
                         <p>${item.summary}</p>
-                        <a href="#">${item.linkText}</a>
+                        <a href="/news.html">${item.linkText}</a>
                       </article>
                     `,
                   )
@@ -337,6 +357,141 @@ function renderGame(currentGame) {
     wishlistButton.classList.toggle("is-active", result.isWishlisted);
     wishlistButton.textContent = result.isWishlisted ? t("wishlisted") : t("add_to_wishlist");
   });
+
+  const followButton = document.getElementById("follow-btn");
+  followButton.addEventListener("click", () => {
+    const nowFollowing = toggleFollow(currentGame.id);
+    followButton.textContent = nowFollowing ? t("following") : t("follow");
+    followButton.classList.toggle("is-followed", nowFollowing);
+  });
+
+  renderReviewSection(currentGame.id);
+}
+
+function formatDate(iso) {
+  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+function renderReviewList(gameId) {
+  const listEl = document.getElementById("review-list");
+  if (!listEl) return;
+
+  const reviews = getReviews(gameId);
+  const session = getSession();
+
+  if (reviews.length === 0) {
+    listEl.innerHTML = `<p class="review-empty">${t("review_empty")}</p>`;
+    return;
+  }
+
+  listEl.innerHTML = reviews
+    .map(
+      (review) => `
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="review-card-author">
+              <div class="review-avatar">${review.author[0].toUpperCase()}</div>
+              <div>
+                <div class="review-author-name">${review.author}</div>
+                <div class="review-date">${formatDate(review.date)}</div>
+              </div>
+            </div>
+            <span class="review-badge ${review.rating === "recommended" ? "recommended" : "not-recommended"}">
+              ${review.rating === "recommended" ? `${t("thumbs_up")} ${t("review_recommended")}` : `${t("thumbs_down")} ${t("review_not_recommended")}`}
+            </span>
+          </div>
+          <p class="review-text">${review.text}</p>
+          ${session.isLoggedIn && session.profileName === review.author
+            ? `<button class="review-delete" data-author="${review.author}">${t("review_delete")}</button>`
+            : ""}
+        </div>
+      `
+    )
+    .join("");
+
+  listEl.querySelectorAll(".review-delete").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deleteReview(gameId, btn.dataset.author);
+      renderReviewSection(gameId);
+    });
+  });
+}
+
+function renderReviewSection(gameId) {
+  const formArea = document.getElementById("review-form-area");
+  if (!formArea) return;
+
+  const session = getSession();
+  const alreadyReviewed = session.isLoggedIn && hasReviewed(gameId, session.profileName);
+
+  if (!session.isLoggedIn) {
+    const redirect = encodeURIComponent(window.location.pathname + window.location.search);
+    formArea.innerHTML = `
+      <div class="review-login-prompt">
+        ${t("review_login_prompt")}
+        <a href="/login.html?redirect=${redirect}">${t("review_login_link")}</a>
+        ${t("review_login_prompt_suffix")}
+      </div>
+    `;
+  } else if (alreadyReviewed) {
+    formArea.innerHTML = `<p class="review-login-prompt">${t("review_already")}</p>`;
+  } else {
+    formArea.innerHTML = `
+      <div class="review-write">
+        <div class="review-write-title">${t("write_a_review")}</div>
+        <div class="review-rating-row">
+          <button class="review-rating-btn" id="btn-recommended" type="button">
+            ${t("thumbs_up")} ${t("review_recommended")}
+          </button>
+          <button class="review-rating-btn" id="btn-not-recommended" type="button">
+            ${t("thumbs_down")} ${t("review_not_recommended")}
+          </button>
+        </div>
+        <textarea class="review-textarea" id="review-text" placeholder="${t("review_placeholder")}"></textarea>
+        <div class="review-submit-row">
+          <button class="review-submit" id="review-submit-btn" type="button" disabled>${t("review_submit")}</button>
+          <span class="review-submit-hint" id="review-hint"></span>
+        </div>
+      </div>
+    `;
+
+    let selectedRating = null;
+    const btnRecommended = document.getElementById("btn-recommended");
+    const btnNotRecommended = document.getElementById("btn-not-recommended");
+    const reviewText = document.getElementById("review-text");
+    const submitBtn = document.getElementById("review-submit-btn");
+
+    function updateSubmitState() {
+      submitBtn.disabled = !selectedRating || reviewText.value.trim().length < 10;
+    }
+
+    btnRecommended.addEventListener("click", () => {
+      selectedRating = "recommended";
+      btnRecommended.classList.add("is-recommended");
+      btnNotRecommended.classList.remove("is-not-recommended");
+      updateSubmitState();
+    });
+
+    btnNotRecommended.addEventListener("click", () => {
+      selectedRating = "not_recommended";
+      btnNotRecommended.classList.add("is-not-recommended");
+      btnRecommended.classList.remove("is-recommended");
+      updateSubmitState();
+    });
+
+    reviewText.addEventListener("input", updateSubmitState);
+
+    submitBtn.addEventListener("click", () => {
+      addReview(gameId, {
+        author: session.profileName,
+        rating: selectedRating,
+        text: reviewText.value.trim(),
+      });
+      renderReviewSection(gameId);
+    });
+  }
+
+  renderReviewList(gameId);
 }
 
 if (!game) {
@@ -344,4 +499,5 @@ if (!game) {
 } else {
   addRecentView(game.id);
   renderGame(game);
+  syncReviews(game.id).then(() => renderReviewSection(game.id)).catch(() => {});
 }

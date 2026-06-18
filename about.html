@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Clone - 소개</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1>Steam Clone 소개</h1>
+          <p>Vanilla JS와 Vite로 만든 Steam 스토어 클론 프로젝트입니다.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card">
+              <h3>이 프로젝트에 대해</h3>
+              <p>Steam Clone은 Valve의 Steam 게임 플랫폼을 참고하여 만든 프론트엔드 클론 프로젝트입니다. 실제 백엔드 없이 브라우저의 localStorage만을 사용해 회원가입, 로그인, 장바구니, 위시리스트, 리뷰 작성 등의 기능을 구현했습니다.</p>
+              <p>모든 게임 데이터는 JavaScript 파일에 하드코딩되어 있으며, 게임 이미지는 실제 Steam CDN에서 불러옵니다.</p>
+            </div>
+            <div class="page-card">
+              <h3>기술 스택</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">⚡ Vite 8</div>
+                  <div style="font-size:13px;color:#8ba2b6;">빌드 도구 및 개발 서버</div>
+                </div>
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">🟨 Vanilla JS</div>
+                  <div style="font-size:13px;color:#8ba2b6;">ES Modules 기반 순수 JS</div>
+                </div>
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">🎨 CSS3</div>
+                  <div style="font-size:13px;color:#8ba2b6;">커스텀 CSS (프레임워크 없음)</div>
+                </div>
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">💾 localStorage</div>
+                  <div style="font-size:13px;color:#8ba2b6;">모든 데이터 저장소</div>
+                </div>
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">🌐 다국어 지원</div>
+                  <div style="font-size:13px;color:#8ba2b6;">영어 / 한국어</div>
+                </div>
+                <div style="background:rgba(102,192,244,0.07);border:1px solid rgba(102,192,244,0.15);border-radius:10px;padding:14px;">
+                  <div style="font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px;">📱 반응형</div>
+                  <div style="font-size:13px;color:#8ba2b6;">모바일 지원</div>
+                </div>
+              </div>
+            </div>
+            <div class="page-card" id="install">
+              <h3>설치 방법</h3>
+              <p>이 프로젝트를 로컬에서 실행하려면:</p>
+              <div style="background:rgba(0,0,0,0.4);border-radius:10px;padding:16px;font-family:monospace;font-size:14px;color:#98c379;line-height:2;">
+                <div>$ git clone &lt;repository-url&gt;</div>
+                <div>$ cd steam-clone</div>
+                <div>$ npm install</div>
+                <div>$ npm run dev</div>
+              </div>
+              <p style="margin-top:14px;">개발 서버 실행 후 <strong style="color:#66c0f4;">http://localhost:5173</strong> 에 접속하세요.</p>
+            </div>
+          </div>
+          <aside>
+            <div class="page-sidebar-card">
+              <h3>구현된 페이지</h3>
+              <a href="/index.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🏠 메인 스토어</a>
+              <a href="/game.html?id=1" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🎮 게임 상세</a>
+              <a href="/search.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🔍 검색</a>
+              <a href="/cart.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🛒 장바구니</a>
+              <a href="/wishlist.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">❤️ 위시리스트</a>
+              <a href="/discovery.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🗺️ 탐색 대기열</a>
+              <a href="/community.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">👥 커뮤니티</a>
+              <a href="/news.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">📰 뉴스</a>
+              <a href="/points.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">⭐ 포인트 상점</a>
+              <a href="/profile.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">👤 프로필</a>
+              <a href="/account.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">⚙️ 계정 설정</a>
+              <a href="/login.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🔐 로그인</a>
+              <a href="/signup.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">📝 회원가입</a>
+              <a href="/support.html" style="display:block;padding:8px 0;font-size:13px;color:#8ba2b6;text-decoration:none;transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🆘 고객 지원</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/about.js"></script>
+</body>
+</html>

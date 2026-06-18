@@ -54,7 +54,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px;
+  padding: 20px;
 }
 
 .game-card-topline {
@@ -69,14 +69,14 @@
 
 .game-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .game-summary {
   margin: 10px 0 0;
   color: #b7cbda;
   line-height: 1.6;
-  font-size: 14px;
+  font-size: 15px;
   min-height: 68px;
 }
 
@@ -113,7 +113,7 @@
 .final-price,
 .hero-price-value {
   color: #bef7ff;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -149,6 +149,7 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .add-cart {

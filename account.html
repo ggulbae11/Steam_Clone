@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 계정 정보</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1>계정 정보</h1>
+          <p>프로필, 언어, 지역 설정을 관리하세요.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card">
+              <h3>프로필 설정</h3>
+              <div class="account-form" id="account-form">
+                <div class="account-field">
+                  <label>사용자명</label>
+                  <input id="field-username" type="text" />
+                </div>
+                <div class="account-field">
+                  <label>언어</label>
+                  <select id="field-language">
+                    <option value="en">English</option>
+                    <option value="ko">한국어</option>
+                  </select>
+                </div>
+                <div class="account-field">
+                  <label>지역</label>
+                  <select id="field-region">
+                    <option value="South Korea">대한민국</option>
+                    <option value="United States">미국</option>
+                    <option value="Japan">일본</option>
+                    <option value="Germany">독일</option>
+                    <option value="United Kingdom">영국</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                  <button class="account-save-btn" id="save-btn" type="button">변경 사항 저장</button>
+                  <div class="page-success" id="save-success">변경 사항이 저장되었습니다.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-card">
+              <h3>데이터 관리</h3>
+              <div class="account-danger-zone">
+                <h3>위험 구역</h3>
+                <p>아래 작업은 되돌릴 수 없습니다. 신중하게 진행하세요.</p>
+                <button class="danger-btn" id="clear-cart-btn" type="button">장바구니 비우기</button>
+                <button class="danger-btn" id="clear-wishlist-btn" type="button">위시리스트 초기화</button>
+                <button class="danger-btn" id="reset-all-btn" type="button" style="margin-top:10px;display:block;">모든 데이터 초기화</button>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="page-sidebar-card">
+              <h3>계정 현황</h3>
+              <div id="account-stats"></div>
+            </div>
+            <div class="page-sidebar-card">
+              <h3>빠른 이동</h3>
+              <a href="/profile.html" style="display:block;padding:8px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);">내 프로필</a>
+              <a href="/wishlist.html" style="display:block;padding:8px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);">위시리스트</a>
+              <a href="/cart.html" style="display:block;padding:8px 0;font-size:14px;color:#8ba2b6;text-decoration:none;">장바구니</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/account.js"></script>
+</body>
+</html>

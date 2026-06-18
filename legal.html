@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 법적 고지</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1>법적 고지 및 개인정보</h1>
+          <p>개인정보처리방침, 이용약관, 환불 정책 및 접근성 정보를 확인하세요.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card legal-section" id="privacy">
+              <h2>개인정보처리방침</h2>
+              <p>Steam Clone은 사용자의 개인정보를 소중히 여깁니다. 이 서비스는 브라우저의 localStorage에만 데이터를 저장하며, 외부 서버로 개인정보를 전송하지 않습니다.</p>
+              <p>저장되는 데이터: 사용자명, 언어/지역 설정, 장바구니 내역, 위시리스트, 작성한 리뷰, 최근 검색어 및 게임 조회 기록</p>
+              <p>이 데이터는 브라우저 캐시를 초기화하거나 계정 설정에서 직접 삭제할 수 있습니다.</p>
+            </div>
+            <div class="page-card legal-section" id="legal">
+              <h2>이용약관</h2>
+              <p>Steam Clone은 교육 목적의 클론 프로젝트입니다. Valve Corporation의 Steam과는 무관하며, 상업적 목적으로 운영되지 않습니다.</p>
+              <p>이 서비스를 이용함으로써 표시된 가격과 게임 정보는 데모 목적임을 인지하고 동의하게 됩니다.</p>
+            </div>
+            <div class="page-card legal-section" id="refunds">
+              <h2>환불 정책</h2>
+              <p>Steam Clone은 실제 구매 기능을 지원하지 않습니다. 따라서 환불 정책이 적용되지 않습니다.</p>
+              <p>실제 Steam에서의 환불은 구매 후 14일 이내, 2시간 미만 플레이 시 가능합니다. 자세한 내용은 <a href="https://store.steampowered.com/steam_refunds/" target="_blank" style="color:#66c0f4;">Steam 공식 환불 정책</a>을 참조하세요.</p>
+            </div>
+            <div class="page-card legal-section" id="cookies">
+              <h2>쿠키 정책</h2>
+              <p>Steam Clone은 쿠키를 사용하지 않습니다. 모든 데이터는 브라우저의 localStorage에만 저장됩니다.</p>
+              <p>localStorage는 서버로 전송되지 않으며, 해당 도메인의 브라우저 내에서만 접근 가능합니다.</p>
+            </div>
+            <div class="page-card legal-section" id="accessibility">
+              <h2>접근성</h2>
+              <p>Steam Clone은 웹 접근성을 위해 다음을 지원합니다:</p>
+              <ul>
+                <li>ARIA 레이블 및 시맨틱 HTML 사용</li>
+                <li>키보드 탐색 지원</li>
+                <li>충분한 색상 대비</li>
+                <li>반응형 레이아웃 (모바일 지원)</li>
+                <li>한국어 / 영어 다국어 지원</li>
+              </ul>
+              <p>접근성 관련 문의는 고객 지원 페이지를 통해 연락해 주세요.</p>
+            </div>
+          </div>
+          <aside>
+            <div class="page-sidebar-card legal-nav">
+              <h3>이 페이지 목차</h3>
+              <a href="#privacy">개인정보처리방침</a>
+              <a href="#legal">이용약관</a>
+              <a href="#refunds">환불 정책</a>
+              <a href="#cookies">쿠키 정책</a>
+              <a href="#accessibility">접근성</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/about.js"></script>
+</body>
+</html>

@@ -1,14 +1,10 @@
+import { apiPost, getToken } from "./api.js";
+
 const WISHLIST_KEY = "steam_clone_wishlist";
 
 function readWishlist() {
-  const raw = localStorage.getItem(WISHLIST_KEY);
-
-  if (!raw) {
-    return [];
-  }
-
   try {
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY));
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -24,37 +20,13 @@ export function getWishlistIds() {
 }
 
 export function isWishlisted(gameId) {
-  return getWishlistIds().includes(gameId);
-}
-
-export function addToWishlist(gameId) {
-  const current = getWishlistIds();
-
-  if (current.includes(gameId)) {
-    return current;
-  }
-
-  const next = [...current, gameId];
-  writeWishlist(next);
-  return next;
-}
-
-export function removeFromWishlist(gameId) {
-  const next = getWishlistIds().filter((id) => id !== gameId);
-  writeWishlist(next);
-  return next;
+  return readWishlist().includes(gameId);
 }
 
 export function toggleWishlist(gameId) {
-  if (isWishlisted(gameId)) {
-    return {
-      ids: removeFromWishlist(gameId),
-      isWishlisted: false,
-    };
-  }
-
-  return {
-    ids: addToWishlist(gameId),
-    isWishlisted: true,
-  };
+  const current = readWishlist();
+  const isIn = current.includes(gameId);
+  writeWishlist(isIn ? current.filter((id) => id !== gameId) : [...current, gameId]);
+  if (getToken()) apiPost(`/api/user/wishlist/${gameId}`).catch(() => {});
+  return { isWishlisted: !isIn };
 }

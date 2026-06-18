@@ -8,7 +8,9 @@ import { getDiscountPrice } from "../utils/price.js";
 import { getWishlistIds } from "../utils/wishlist.js";
 
 const params = new URLSearchParams(window.location.search);
-const initialQuery = params.get("q") ?? "";
+const initialQuery = params.get("q") ?? params.get("tag") ?? "";
+const initialCategory = params.get("category") ?? "all";
+const initialDiscount = params.get("discount") === "true";
 
 initShell({
   activeNav: "store",
@@ -133,4 +135,6 @@ function renderResults() {
 });
 
 populateGenres();
+if (initialCategory !== "all") genreSelect.value = initialCategory;
+if (initialDiscount) discountOnly.checked = true;
 renderResults();

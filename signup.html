@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 회원가입</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/auth.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <a class="auth-logo" href="/index.html">STEAM</a>
+        <p class="auth-tagline" data-i18n="auth_tagline">게임을 더 즐겁게, Steam과 함께</p>
+
+        <h1 class="auth-heading" data-i18n="create_account_heading">Steam 계정 만들기</h1>
+
+        <form class="auth-form" id="signup-form" novalidate>
+          <div class="auth-field">
+            <label for="username" data-i18n="username_label">사용자명</label>
+            <input id="username" type="text" autocomplete="username" data-i18n-placeholder="username_placeholder" placeholder="사용자명 입력" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="email" data-i18n="email_label">이메일 (선택)</label>
+            <input id="email" type="email" autocomplete="email" data-i18n-placeholder="email_placeholder" placeholder="이메일 주소" />
+          </div>
+
+          <div class="auth-field">
+            <label for="password" data-i18n="password_label">비밀번호</label>
+            <input id="password" type="password" autocomplete="new-password" data-i18n-placeholder="password_placeholder" placeholder="비밀번호 입력" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="password-confirm" data-i18n="password_confirm_label">비밀번호 확인</label>
+            <input id="password-confirm" type="password" autocomplete="new-password" data-i18n-placeholder="password_confirm_placeholder" placeholder="비밀번호 재입력" required />
+          </div>
+
+          <div class="auth-error" id="signup-error"></div>
+
+          <button class="auth-submit" type="submit" data-i18n="create_account_btn">계정 만들기</button>
+        </form>
+
+        <p class="auth-terms" data-i18n="signup_terms">가입 시 Steam 이용약관 및 개인정보 처리방침에 동의하게 됩니다.</p>
+
+        <p class="auth-divider">
+          <span data-i18n="have_account">이미 계정이 있으신가요?</span>
+          <a href="/login.html" data-i18n="login">로그인</a>
+        </p>
+      </div>
+    </main>
+
+    <div id="global-footer"></div>
+  </div>
+
+  <script type="module" src="/src/pages/signup.js"></script>
+</body>
+</html>

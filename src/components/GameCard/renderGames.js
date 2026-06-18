@@ -195,11 +195,14 @@ export function renderPromoGrid(container, promos) {
   container.innerHTML = "";
 
   promos.forEach((promo) => {
-    const card = document.createElement("article");
+    const card = document.createElement("a");
     card.className = `promo-card promo-${promo.accent}`;
+    card.href = promo.href ?? "#";
+    card.style.textDecoration = "none";
     card.innerHTML = `
       <p class="section-kicker">${promo.title}</p>
       <h3>${promo.description}</h3>
+      ${promo.cta ? `<span class="promo-cta">${promo.cta}</span>` : ""}
     `;
     container.appendChild(card);
   });

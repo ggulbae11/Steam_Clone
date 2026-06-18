@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 뉴스</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1 id="news-title">Steam 스토어 뉴스</h1>
+          <p id="news-subtitle">게임 개발사의 최신 업데이트, 패치, 공지사항을 확인하세요.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card" style="padding:0 24px;">
+              <div id="news-list"></div>
+            </div>
+          </div>
+          <aside>
+            <div class="page-sidebar-card">
+              <h3>카테고리</h3>
+              <div id="news-categories"></div>
+            </div>
+            <div class="page-sidebar-card">
+              <h3>최신 업데이트</h3>
+              <div id="recent-updates"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/news.js"></script>
+</body>
+</html>

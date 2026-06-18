@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
 :root {
   color-scheme: dark;
   --bg-deep: #0f1923;
@@ -24,7 +26,7 @@ body {
     radial-gradient(circle at top, rgba(53, 108, 157, 0.26), transparent 34%),
     linear-gradient(180deg, #101923 0%, #152433 28%, #0f1923 100%);
   color: var(--text-main);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Noto Sans KR", "Segoe UI", "Malgun Gothic", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 a,
@@ -93,7 +95,7 @@ footer {
 }
 
 .home-shell {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1480px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -132,7 +134,7 @@ footer {
 .header,
 .cart-container,
 .game-page {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1480px, calc(100% - 48px));
   margin: 0 auto;
 }
 

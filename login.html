@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 로그인</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/auth.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <a class="auth-logo" href="/index.html">STEAM</a>
+        <p class="auth-tagline" data-i18n="auth_tagline">게임을 더 즐겁게, Steam과 함께</p>
+
+        <h1 class="auth-heading" data-i18n="sign_in_heading">Steam 계정으로 로그인</h1>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="auth-field">
+            <label for="username" data-i18n="username_label">사용자명</label>
+            <input id="username" type="text" autocomplete="username" data-i18n-placeholder="username_placeholder" placeholder="사용자명 입력" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="password" data-i18n="password_label">비밀번호</label>
+            <input id="password" type="password" autocomplete="current-password" data-i18n-placeholder="password_placeholder" placeholder="비밀번호 입력" required />
+          </div>
+
+          <div class="auth-error" id="login-error"></div>
+
+          <button class="auth-submit" type="submit" data-i18n="sign_in_btn">로그인</button>
+        </form>
+
+        <p class="auth-divider">
+          <span data-i18n="no_account">계정이 없으신가요?</span>
+          <a href="/signup.html" data-i18n="create_account">지금 가입하기</a>
+        </p>
+      </div>
+    </main>
+
+    <div id="global-footer"></div>
+  </div>
+
+  <script type="module" src="/src/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam - 고객 지원</title>
+  <link rel="stylesheet" href="/src/components/Header/header.css" />
+  <link rel="stylesheet" href="/src/components/Navbar/navbar.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/page.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="global-header"></div>
+    <main class="page-main">
+      <div class="page-shell">
+        <div class="page-hero">
+          <h1>Steam 고객 지원</h1>
+          <p>자주 묻는 질문에 대한 답변을 찾거나 계정 관련 도움을 받으세요.</p>
+        </div>
+        <div class="page-grid">
+          <div>
+            <div class="page-card">
+              <h3>자주 묻는 질문</h3>
+              <div id="faq-list"></div>
+            </div>
+          </div>
+          <aside>
+            <div class="page-sidebar-card">
+              <h3>도움이 필요하신가요?</h3>
+              <p style="font-size:14px;color:#8ba2b6;line-height:1.7;">아래 빠른 링크를 통해 원하는 정보를 찾아보세요.</p>
+              <a href="/login.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🔐 로그인/계정 문제</a>
+              <a href="/cart.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">🛒 장바구니 & 결제</a>
+              <a href="/wishlist.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">❤️ 위시리스트 관리</a>
+              <a href="/account.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">⚙️ 계정 설정</a>
+              <a href="/news.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.05);transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">📰 최신 뉴스</a>
+              <a href="/legal.html" style="display:block;padding:9px 0;font-size:14px;color:#8ba2b6;text-decoration:none;transition:color 0.12s;" onmouseover="this.style.color='#66c0f4'" onmouseout="this.style.color='#8ba2b6'">📜 법적 고지</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div id="global-footer"></div>
+  </div>
+  <script type="module" src="/src/pages/support.js"></script>
+</body>
+</html>
